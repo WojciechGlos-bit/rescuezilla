@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Terminal=false
+Exec=/usr/sbin/rescuezilla-usbclone
+Name=Pendrive 1:N
+Name[pl]=Kopiowanie pendrive 1:N
+Comment=Copy one USB drive to many, with verification
+Comment[pl]=Kopia jednego pendrive'a na wiele, ze sprawdzeniem
+Icon=rescuezilla
+Categories=System;

@@ -34,6 +34,8 @@ from parser.sfdisk import Sfdisk
 from utility import PleaseWaitModalPopup, Utility, _, ErrorMessageModalPopup
 from wizard_state import IMAGE_EXPLORER_DIR, RESCUEZILLA_MOUNT_TMP_DIR
 
+from usbclone import guard
+
 import gi
 
 gi.require_version("Gtk", "3.0")
@@ -93,8 +95,16 @@ class DriveQuery:
 
     def populate_drive_selection_table(self):
         self.drive_list_store.clear()
+        # Never offer the USB drive that Rescuezilla itself was booted from.
+        try:
+            live_usb = {d.path for d in guard.list_disks() if d.is_live_usb}
+        except Exception:
+            traceback.print_exc(file=sys.stdout)
+            live_usb = set()
         index = 0
         for drive_key in self.drive_state.keys():
+            if drive_key in live_usb:
+                continue
             try:
                 drive = self.drive_state[drive_key]
                 with self._is_displaying_advanced_information_lock:

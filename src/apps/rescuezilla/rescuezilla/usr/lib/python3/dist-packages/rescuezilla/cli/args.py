@@ -174,7 +174,7 @@ def parse_arguments(parser: argparse.ArgumentParser) -> argparse.Namespace:
         "--overwrite-partition-table",
         action="store_true",
         default=True,
-        help="Overwrite the destination device's partition table",
+        help="Overwrite the destination device's partition table (default)",
     )
     restore_parser.add_argument(
         "--rescue",
@@ -187,13 +187,26 @@ def parse_arguments(parser: argparse.ArgumentParser) -> argparse.Namespace:
         "--overwrite-partition-table",
         action="store_true",
         default=True,
-        help="Overwrite the destination device's partition table",
+        help="Overwrite the destination device's partition table (default)",
+    )
+    clone_parser.add_argument(
+        "--no-overwrite-partition-table",
+        dest="overwrite_partition_table",
+        action="store_false",
+        help="Keep the destination device's partition table",
     )
     clone_parser.add_argument(
         "--rescue",
         action="store_true",
         default=False,
         help="Use partclone's --rescue option. Use with caution: enabling may suppress important errors",
+    )
+
+    clone_parser.add_argument(
+        "--yes",
+        action="store_true",
+        default=False,
+        help="Do not ask for confirmation (safety checks still apply)",
     )
 
     args = parser.parse_args()

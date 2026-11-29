@@ -11,6 +11,7 @@ polkit.addRule(function(action, subject) {
          action.id == "com.rescuezilla.photorec" ||
          action.id == "com.rescuezilla.testdesk" ||
          action.id == "com.rescuezilla.usb-creator-gtk" ||
+         action.id == "com.rescuezilla.usbclone" ||
          action.id == "com.rescuezilla.xdg-open" ||
          action.id == "com.rescuezilla.xfce4-terminal"
         ) &&

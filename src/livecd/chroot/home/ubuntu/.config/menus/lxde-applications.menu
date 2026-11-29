@@ -102,6 +102,7 @@
         <!-- deleted by LibFM -->
         <Exclude>
             <Filename>rescuezilla.desktop</Filename>
+            <Filename>rescuezilla-usbclone.desktop</Filename>
         </Exclude>
         <!-- deleted by LibFM -->
         <Exclude>
@@ -148,6 +149,7 @@
     <Layout>
        <Merge type="menus"/>
         <Filename>rescuezilla.desktop</Filename>
+        <Filename>rescuezilla-usbclone.desktop</Filename>
         <Separator/>
         <Menuname>Accessories</Menuname>
         <Menuname>Other</Menuname>

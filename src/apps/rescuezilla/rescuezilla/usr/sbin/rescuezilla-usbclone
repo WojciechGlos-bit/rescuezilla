@@ -1,0 +1,6 @@
+#!/bin/sh
+# Starts the 1:N pendrive cloning tool as root.
+if [ "$(id -u)" != "0" ]; then
+    exec pkexec --disable-internal-agent /usr/sbin/rescuezilla-usbclone "$@"
+fi
+exec /usr/bin/python3 /usr/lib/python3/dist-packages/rescuezilla/usbclone/main.py "$@"

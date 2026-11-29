@@ -11,5 +11,6 @@ pnmixer &
 # lxpanel (panel/systray)
 (sleep 1 && lxpanel)&
 
-# Start Rescuezilla (as root via PolicyKit) automatically
-rescuezilla &
+# Start the 1:N pendrive cloning window (as root via PolicyKit) automatically.
+# The full Rescuezilla application remains available from its desktop icon.
+rescuezilla-usbclone &

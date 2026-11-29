@@ -35,6 +35,8 @@ from clone_manager import CloneManager
 from drive_query import CliDriveQuery, DriveQueryInternal
 from image_explorer_manager import ImageExplorerManager
 from restore_manager import RestoreManager
+from parser.sfdisk import Sfdisk
+from usbclone import classic, guard
 from utility import Utility, ErrorMessageModalPopup
 from verify_manager import VerifyManager
 from handler import Handler
@@ -155,6 +157,9 @@ def cli_mode(args: argparse.Namespace, human_readable_version: str):
             backup_manager=backup_manager,
             restore_manager=restore_manager,
         )
+        # Aliases such as /dev/disk/by-id/... would be mangled when partition names are built
+        args.source = os.path.realpath(args.source)
+        args.destination = os.path.realpath(args.destination)
         metadata_img = get_metadata_only_img(source_drive_key=args.source)
         # Get the partitions in the image, and the partitions on the destination disk, with the assumption the
         # partition table is being overwritten
@@ -163,6 +168,21 @@ def cli_mode(args: argparse.Namespace, human_readable_version: str):
             dest_drive_node=args.destination,
             partitions_to_restore=args.partitions,
         )
+        _, last_partition_final_byte = Sfdisk.get_highest_offset_partition(
+            metadata_img.normalized_sfdisk_dict
+        )
+        if not classic.approve(
+            disks=guard.list_disks(),
+            source=args.source,
+            destination=args.destination,
+            overwrite_partition_table=args.overwrite_partition_table,
+            last_partition_final_byte=last_partition_final_byte,
+            assume_yes=args.yes,
+            mapping={
+                key: value["dest_key"] for key, value in clone_mapping_dict.items()
+            },
+        ):
+            _exit(False)
         clone_manager.start_clone(
             image=metadata_img,
             clone_destination_drive=args.destination,
