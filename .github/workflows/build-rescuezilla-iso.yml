@@ -1,6 +1,7 @@
 # On push [1]
 # [1] https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows
-on: [push]
+# Fork: run by hand only. Pushes are built by build-usbclone-iso.yml.
+on: workflow_dispatch
 jobs:
   rescuezilla-iso-build:
     # The build bot OS environment does not really matter, as the docker image

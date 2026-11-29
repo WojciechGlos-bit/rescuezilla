@@ -1,0 +1,57 @@
+# Builds one 64-bit ISO (Ubuntu 24.04 Noble) with the 1:N pendrive cloning tool.
+# Adapted from build-rescuezilla-iso.yml. Nothing is released or published.
+name: Build usbclone ISO
+
+on:
+  push:
+    branches: [usbclone-1n]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          lfs: true
+          fetch-depth: 0
+
+      # A fork has no version tags, but the package version is derived from them.
+      - name: Fetch version tags from the official repository
+        run: git fetch --tags https://github.com/rescuezilla/rescuezilla.git
+
+      - name: Build Docker image
+        run: make docker-build
+
+      - name: Launch Docker container
+        run: make docker-run
+
+      - name: Trust the git folder
+        run: make docker-add-safe-directory
+
+      - name: Run unit tests
+        run: make docker-test
+
+      - name: Make Ubuntu 24.04 LTS (Noble) ISO
+        run: make docker-noble
+
+      - name: Collect the ISO and its checksum
+        run: |
+          mkdir completed-artifacts
+          sudo mv build/rescuezilla.amd64.noble.iso completed-artifacts/rescuezilla-usbclone-noble.iso
+          cd completed-artifacts
+          sha256sum rescuezilla-usbclone-noble.iso > SHA256SUM
+          cat SHA256SUM
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rescuezilla-usbclone-iso
+          path: completed-artifacts/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14

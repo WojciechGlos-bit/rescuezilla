@@ -12,11 +12,8 @@ name: End-to-end integration test suite
 # * Never add a 'pull_request' trigger 
 # * Ensure "Require approval for all outside collaborators" option in GitHub Actions configuration is always turned on.
 # [1] https://stackoverflow.com/questions/76030960/whats-the-proper-way-to-use-github-actions-with-a-public-repo-if-we-absolutely
-on: 
-  push:
-  schedule:
-    # Run at approiximately 10pm Pacific time (6am UTC) every night
-    - cron: '0 6 * * *'
+# Fork: run by hand only, because it needs a self-hosted runner.
+on: workflow_dispatch
 
 jobs:
   # Note: Notably Rescuezilla self-hosted environment is not automatically cleaned before runs
